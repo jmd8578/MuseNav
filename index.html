@@ -3,49 +3,79 @@
 *{box-sizing:border-box}body{--bg:#f7f7f2;--fg:#213732;--paper:white;--line:#dde4de;--muted:#64756f;margin:0;background:var(--bg);color:var(--fg);font:15px "Segoe UI","Microsoft YaHei",sans-serif}body.dark{--bg:#11201e;--fg:#eef6ed;--paper:#1c302d;--line:#344844;--muted:#b0c4bb;color-scheme:dark}
 header,nav,a,.row{display:flex;align-items:center;gap:10px}header{padding:16px 5%;background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap}header.float{width:90%;margin:16px auto;padding:10px 16px;border-radius:18px;border:1px solid var(--line)}header.slim{padding-block:6px}strong{font-size:20px;margin-right:auto;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 13px;min-width:0}button,select{cursor:pointer}button:hover,a:hover{border-color:#56a18e}.primary,.active{background:#176454;color:white;border-color:transparent}
 main{width:min(1160px,92%);margin:28px auto 80px}.scene{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;text-align:center;color:#183c39;padding:28px 14px 44px;background:linear-gradient(#abcfc9,#ffe1b3 72%)}svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}time{font:600 64px/1.1 'Segoe UI';letter-spacing:-3px}#date{margin:5px 0 21px}.search{max-width:580px;margin:auto;background:white;padding:6px;border-radius:15px;color:#213732;box-shadow:0 6px 30px #17362c22}.search input,.search select{border:none;background:white;color:#213732;color-scheme:light}#q{flex:1;padding-inline:3px}nav{margin:26px 0;flex-wrap:wrap}nav button{border-radius:30px}h2{font-size:18px;margin:24px 0 12px}small{color:var(--muted);font-weight:400;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px}.tile{position:relative}a{padding:19px 38px 19px 16px;border-radius:15px;background:var(--paper);text-decoration:none;color:inherit;border:1px solid var(--line);transition:.18s}a:hover{transform:translateY(-2px);box-shadow:0 7px 18px #1937300d}i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:white;font:600 20px 'Segoe UI';flex:none}.info{min-width:0}.info>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{margin-top:5px}.edit{position:absolute;top:16px;right:6px;background:transparent;border:0;color:var(--muted);padding:8px}.edit:hover{color:var(--fg)}dialog{width:min(420px,94%);background:var(--paper);color:inherit;border:0;border-radius:18px;padding:24px}dialog::backdrop{background:#10262177}dialog h2{margin-top:0}label{display:grid;gap:6px;margin:14px 0}dialog .row{flex-wrap:wrap;margin-top:20px}#remove{color:#c75440;margin-right:auto}#note{color:var(--muted)}@media(max-width:600px){strong{width:100%}header{gap:6px}button,select{padding:8px}main{margin-top:16px}.search{gap:3px}time{font-size:52px}.grid{gap:9px}}
-@media(max-width:480px){.scene svg{width:165%;left:-50%}.scene{padding-bottom:30px}}.tile:focus-within a{border-color:#56a18e}</style>
-<header><strong id=brand></strong><select id=net aria-label=网络><option>内网</option><option>外网</option></select><button id=settings>设置</button><button class=primary id=add>＋ 添加</button></header>
-<main><div class=scene><svg viewBox="0 0 1160 260" preserveAspectRatio="none" aria-hidden=true><circle cx="910" cy="100" r="51" fill="#fff2c6"/><path fill="#95b6a9" d="M0 90L80 128 168 83 236 142 300 115 440 185 680 184 787 103 871 149 1000 80 1160 143V260H0Z"/><path fill="#57897f" d="M0 120Q110 146 195 190T476 209L830 181 942 135 973 139 1090 94 1160 114V260H0Z"/><path fill="#31655e" d="M0 146L97 186 189 204 360 260H0ZM1160 124L1040 179 930 192 780 260H1160Z"/><path fill="#193f3d" d="M0 192Q120 209 236 260H0ZM1160 178Q1070 226 914 260H1160Z"/><path d="M266 62q10 -2 15 6q4 -9 16 -10M300 44q7 0 11 5q3 -6 11 -6" stroke="#365752" stroke-width="2" fill="none"/></svg>
-<time></time><div id=date></div><form class="row search"><select id=engine aria-label=搜索引擎><option>Bing</option><option>百度</option><option>Google</option></select><input id=q type=search placeholder="筛选收藏，回车联网搜索" aria-label=搜索><button class=primary>搜索</button></form></div>
-<nav></nav><div id=note></div><section></section></main>
+@media(max-width:480px){.scene svg{width:165%;left:-50%}.scene{padding-bottom:30px}}.tile:focus-within a{border-color:#56a18e}
+body{--glass:#ffffff55;--fg:#172538;--muted:#354960;--line:#ffffff35;background:linear-gradient(35deg,#7fcabf 0%,#9fd1c5 28%,#72bdb3 36%,#cecdc5 52%,#adbfc6 68%,#92b7e2 80%,#215fb1 100%) fixed;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 43% at 98% -2%,#104daddd,transparent),radial-gradient(ellipse 55% 26% at 93% 33%,#1d5baa99,transparent);transform:skewY(14deg);scale:1.4;pointer-events:none}
+body.dark{--glass:#ffffff21;--muted:#bdceda;background:linear-gradient(40deg,#155655,#233648,#122f61) fixed}
+main{width:min(84%,1560px);margin:0 auto;padding:30px 0 90px}
+header,header.float,header.slim{justify-content:center;background:none;border:0;width:100%;padding:0;margin:0 0 30px;gap:12px}
+header.float{background:var(--glass);width:fit-content;padding:10px 22px}header.slim #date{display:none}
+strong{margin:0;font-size:24px;letter-spacing:-1px}time{font:700 25px monospace;letter-spacing:0;border-left:1px solid #73879077;padding-left:14px}#date{margin:0;font-size:13px}
+.tools,.tools>div{display:flex;align-items:center;justify-content:space-between}.tools{gap:12px;margin-bottom:32px}
+.tools>div,.tools .search{background:var(--glass);border-radius:14px;padding:4px;box-shadow:none;gap:0;backdrop-filter:blur(14px);color:inherit}
+.tools button,.tools select,.tools input{background:none;color:inherit;border:0;font-size:14px;padding:8px 10px}.tools button:hover,.tools button.active{background:var(--glass)}.tools option{color:var(--fg);background:var(--paper)}
+.tools .search{width:47%;margin:0;max-width:none}.tools input::placeholder{color:var(--muted)}.tools #engine{border-right:1px solid #61738755;border-radius:0}.tools #q{padding-left:14px}.tools .symbol{font-size:19px;padding:4px 10px}
+nav{position:fixed;left:9px;top:3vh;height:94vh;width:14px;background:#28495716;border-radius:15px;margin:0;flex-direction:column;justify-content:space-evenly;gap:0}nav button{background:none;border:none;padding:14px 5px}nav button:before{display:block;content:"";height:6px;width:6px;border-radius:50%;background:currentColor;opacity:.62}nav button:hover{background:var(--glass)}
+section h2{margin:30px 0 13px;font-size:16px;display:flex;align-items:center;gap:7px;cursor:pointer;scroll-margin-top:16px}section h2:before{content:"⠿";opacity:.45;font-size:14px}section h2:after{content:"⌃";opacity:.55;margin-left:auto}section h2.closed:after{content:"⌄"}section h2 small{background:var(--glass);border-radius:20px;padding:1px 9px;font-size:12px}
+.grid{grid-template-columns:repeat(13,minmax(0,1fr));gap:13px 0;margin:0 -1.2%}.grid[hidden]{display:none}
+.tile{text-align:center;min-width:0}.tile a{display:block;padding:0;background:none;border:0;box-shadow:none}.tile i{margin:auto;width:clamp(46px,4.2vw,72px);height:auto;aspect-ratio:1;border-radius:27%;background:var(--glass);color:inherit;font-weight:700}.tile img{width:57%;height:57%;object-fit:contain}.info b{font-size:clamp(12px,.91vw,16px);font-weight:500;margin:6px 2px 0}.edit{top:-7px;right:0;background:var(--paper);border-radius:40px;padding:3px 6px;opacity:0;font-size:13px}.tile:hover .edit,.edit:focus{opacity:1}.tile a:hover i{background:#ffffff85}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(10,minmax(0,1fr))}main{width:90%}.tools .search{flex:1}}
+@media(max-width:840px){.grid{grid-template-columns:repeat(7,minmax(0,1fr))}.tools{flex-wrap:wrap}.tools .search{order:3;flex:1 0 100%}nav{display:none}.edit{opacity:.85;font-size:10px}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tools{gap:7px}.tools button,.tools select,.tools .symbol{padding:7px 5px;font-size:13px}strong,time{font-size:19px}#date{font-size:11px}header{gap:6px}.info b{font-size:11px}.tile i{width:42px}}
+</style><main><header><strong id=brand></strong><time></time><div id=date></div></header>
+<div class=tools><div><button id=home>网站导航</button><button id=favs>网页收藏</button></div>
+<form class="row search"><select id=engine aria-label=搜索引擎><option>Google</option><option>Bing</option><option>百度</option></select><input id=q type=search placeholder="请输入搜索内容" aria-label=搜索><button class=symbol title=联网搜索>⌕</button></form>
+<div><select id=net aria-label=切换网络><option>内网</option><option>外网</option></select><button id=add class=symbol title=添加收藏>＋</button><button class=symbol id=settings title=设置>⚙</button><button id=fold class=symbol title=全部折叠或展开>⌃</button></div></div><nav></nav><div id=note></div><section></section></main>
 <dialog id=editor><form id=item><h2>网站信息</h2><label>名称<input id=title required maxlength=60></label><label>分组<input id=group required list=groups maxlength=32></label><datalist id=groups></datalist><label>默认地址或内网地址<input id=url required type=url placeholder=https://></label><label>外网地址（可选）<input id=remote type=url></label><small>未填外网地址时，外网模式仍使用默认地址。</small><div class=row><button type=button id=remove>删除</button><button type=button onclick="this.closest('dialog').close()">取消</button><button class=primary>保存</button></div></form></dialog>
 <dialog id=prefs><form id=custom><h2>导航设置</h2><label>导航名称<input id=name required maxlength=35></label><label>顶栏样式<select id=bar><option value="">标准</option><option value=float>悬浮</option><option value=slim>紧凑</option></select></label><label>主题<select id=theme><option value="">晨雾</option><option value=dark>松夜</option></select></label><div class=row><button type=button id=backup>导出配置</button><button type=button id=restore>导入配置</button><input hidden type=file id=file accept=".json"></div><p><small>配置仅保存在当前浏览器，不自动同步。更换浏览器或移动文件前请导出备份。</small></p><div class=row><button type=button onclick="this.closest('dialog').close()">取消</button><button class=primary>保存设置</button></div></form></dialog>
-<script>
+<script src="icons.js"></script><script>
 const $=s=>document.querySelector(s), el=(tag,t='')=>{let x=document.createElement(tag);x.textContent=t;return x}, key='MuseNav:settings:v1'
-let state=JSON.parse(localStorage.getItem(key)||'null')||{name:'MUSE 导航',bar:'',theme:'',net:'内网',engine:'Bing',items:[
-['DeepSeek','AI 工作台','https://chat.deepseek.com/'],['Gemini','AI 工作台','https://gemini.google.com/'],['ChatGPT','AI 工作台','https://chatgpt.com/'],['Hugging Face','AI 工作台','https://huggingface.co/'],
-['GitHub','常用网站','https://github.com/'],['YouTube','常用网站','https://www.youtube.com/'],['哔哩哔哩','常用网站','https://www.bilibili.com/'],['国家开放大学','常用网站','https://www.ouchn.edu.cn/']].map(a=>[...a,''])},tab='',index=-1
+const catalog=`人工智能 Gemini=gemini.google.com ChatGPT=chatgpt.com Claude=claude.ai Copilot=copilot.microsoft.com Perplexity=perplexity.ai NotebookLM=notebooklm.google.com HuggingFace=huggingface.co Skywork=skywork.ai 即梦AI=jimeng.jianying.com Manus=manus.im MiniMax=minimax.io MetaAI=meta.ai Grok=grok.com Qwen=chat.qwen.ai DeepSeek=chat.deepseek.com 腾讯元宝=yuanbao.tencent.com 豆包=doubao.com Kimi=kimi.com Ollama=ollama.com 智谱清言=chatglm.cn 通义=tongyi.aliyun.com
+视频资讯 Google=google.com Bing=bing.com Reddit=reddit.com 维基百科=zh.wikipedia.org YouTube=youtube.com Netflix=netflix.com Disney+=disneyplus.com HBO=max.com TikTok=tiktok.com Spotify=open.spotify.com BBC中文=bbc.com/zhongwen DW中文=dw.com/zh 纽约时报=cn.nytimes.com 百度=baidu.com 微博=weibo.com 今日头条=toutiao.com 知乎=zhihu.com 抖音=douyin.com 哔哩哔哩=bilibili.com 小红书=xiaohongshu.com 豆瓣=douban.com 懂车帝=dongchedi.com CSDN=csdn.net
+服务应用 GitHub=github.com Canva=canva.com 阿里云=aliyun.com NameSilo=namesilo.com Cloudflare=cloudflare.com 谷歌云盘=drive.google.com 谷歌翻译=translate.google.com Tool.lu=tool.lu 微软=microsoft.com Notion=notion.so 飞书=feishu.cn 国家开放大学=www.ouchn.edu.cn Gmail=mail.google.com
+资源下载 Docker=hub.docker.com Python=python.org Node.js=nodejs.org VSCode=code.visualstudio.com Git=git-scm.com 7-Zip=7-zip.org VLC=videolan.org OBS=obsproject.com Blender=blender.org ComfyUI=comfy.org Firefox=mozilla.org/firefox`.split('\n').flatMap(line=>{let [c,...sites]=line.split(' ');return sites.map(x=>{let [n,u]=x.split('=');return [n,c,'https://'+u,'']})})
+let personal=false,folded=new Set()
+function switchPage(v){personal=v;folded.clear();$('#q').value='';render()}
+$('#home').onclick=()=>switchPage(false);$('#favs').onclick=()=>switchPage(true)
+$('#fold').onclick=()=>{folded=folded.size?new Set():new Set((personal?state.items:catalog).map(a=>a[1]));render()}
+
+let state=JSON.parse(localStorage.getItem(key)||'null')||{name:'MUSE 导航',bar:'',theme:'',net:'内网',engine:'Google',items:[]},tab='',index=-1
 function tick(){let d=new Date();$('time').textContent=d.toTimeString().slice(0,5);$('#date').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})}tick();setInterval(tick,1000)
 function save(){localStorage.setItem(key,JSON.stringify(state));render()}
 function render(){
 document.title=$('#brand').textContent=state.name;$('header').className=state.bar;document.body.className=state.theme;$('#net').value=state.net;$('#engine').value=state.engine
-let groups=[...new Set(state.items.map(a=>a[1]))],q=$('#q').value.trim().toLowerCase(),out=$('section')
-if(!groups.includes(tab))tab=''
+$('#home').className=personal?'':'active';$('#favs').className=personal?'active':'';$('#fold').textContent=folded.size?'⌄':'⌃'
+let items=personal?state.items:catalog,out=$('section'),q=$('#q').value.trim().toLowerCase()
 out.replaceChildren();$('nav').replaceChildren();$('#groups').replaceChildren()
-for(let g of ['',...groups]){
-let b=el('button',g||'全部收藏');b.className=tab===g?'active':'';b.onclick=()=>{tab=g;render()};$('nav').append(b)
-if(!g)continue
-$('#groups').append(el('option',g));if(tab&&tab!==g)continue
+for(let g of new Set([...state.items,...catalog].map(a=>a[1])))$('#groups').append(el('option',g))
+for(let g of new Set(items.map(a=>a[1]))){
 let grid=el('div');grid.className='grid'
-state.items.forEach(([n,c,u,r],j)=>{
-if(c!==g||![n,c,u,r].join(' ').toLowerCase().includes(q))return
-let box=el('div'),a=el('a'),icon=el('i',Array.from(n)[0]),info=el('span'),edit=el('button','•••')
-box.className='tile';a.href=state.net==='外网'&&r?r:u;a.target='_blank';a.rel='noreferrer';icon.style.background=['#146a5c','#4158a0','#263e39','#b87715','#343741','#c44438','#be547d','#336f95'][j%8];info.className='info';info.append(el('b',n),el('small',a.host));a.append(icon,info);edit.className='edit';edit.title='编辑 '+n;edit.onclick=()=>openItem(j);box.append(a,edit);grid.append(box)})
-if(grid.childElementCount){let h=el('h2',g+'  ');h.append(el('small',grid.childElementCount));out.append(h,grid)}
-}
-$('#note').textContent=!out.children.length?'没有匹配的网站，可添加收藏或清空搜索。':state.net==='外网'?'已选外网地址。未配置外网地址的网站仍使用默认地址。':''
+items.forEach(([n,c,u,r],j)=>{
+if(c!==g||![n,u,c,r].join(' ').toLowerCase().includes(q))return
+let box=el('div'),a=el('a'),icon=el('i',Array.from(n)[0]),info=el('span'),edit=el('button',personal?'•••':'＋')
+box.className='tile';a.href=state.net==='外网'&&r?r:u;a.target='_blank';a.rel='noreferrer';a.title=n+' · '+a.host
+let data=window.icons?.[a.hostname]||window.icons?.[a.hostname.replace(/^www\./,'')]
+if(typeof data==='string'&&data){let img=el('img');img.alt='';img.src='data:image/webp;base64,'+data;icon.replaceChildren(img)}
+info.className='info';info.append(el('b',n));a.append(icon,info);edit.className='edit';edit.title=(personal?'编辑 ':'收藏 ')+n;edit.onclick=()=>personal?openItem(j):openItem(-1,items[j]);box.append(a,edit);grid.append(box)})
+if(!grid.childElementCount)continue
+let h=el('h2',g);h.append(el('small',grid.childElementCount));h.tabIndex=0
+function toggle(close){grid.hidden=close;h.className=close?'closed':'';h.setAttribute('aria-expanded',String(!close))}
+toggle(!q&&folded.has(g));h.onclick=()=>{grid.hidden?folded.delete(g):folded.add(g);toggle(!grid.hidden)}
+h.onkeydown=e=>{if(e.key==='Enter')h.click()}
+let b=el('button');b.title=g;b.onclick=()=>{if(grid.hidden)h.click();h.scrollIntoView({behavior:'smooth'})};$('nav').append(b);out.append(h,grid)}
+$('#note').textContent=!out.children.length?(q?'没有匹配的网站':'点击右上角 ＋ 添加收藏，或在网站导航中点击图标旁的 ＋。'):personal&&state.net==='外网'?'未配置外网地址的收藏仍使用默认地址。':''
 }
 $('#q').oninput=render;$('#net').onchange=e=>{state.net=e.target.value;save()};$('#engine').onchange=e=>{state.engine=e.target.value;save()}
 $('.search').onsubmit=e=>{e.preventDefault();let q=$('#q').value.trim();if(q)window.open(({Bing:'https://www.bing.com/search?q=',百度:'https://www.baidu.com/s?wd=',Google:'https://www.google.com/search?q='})[state.engine]+encodeURIComponent(q),'_blank','noopener')}
 const fields=['#title','#group','#url','#remote'], valid=u=>{try{let v=new URL(u);return !v.username&&!v.password&&['http:','https:'].includes(v.protocol)}catch{return false}}
-function openItem(j){index=j;let a=state.items[j]||['',tab||'常用网站','',''];fields.forEach((f,i)=>$(f).value=a[i]);$('#remove').hidden=j<0;$('#editor').showModal()}
+function openItem(j,preset){index=j;let a=preset||state.items[j]||['',tab||'常用网站','',''];fields.forEach((f,i)=>$(f).value=a[i]);$('#remove').hidden=j<0;$('#editor').showModal()}
 $('#add').onclick=()=>openItem(-1)
-$('#item').onsubmit=e=>{e.preventDefault();let a=fields.map(f=>$(f).value.trim());if(!a[0]||!a[1]||!valid(a[2])||a[3]&&!valid(a[3]))return alert('请填写名称、分组和有效的 HTTP 或 HTTPS 地址');state.items[index<0?state.items.length:index]=a;tab='';$('#q').value='';save();$('#editor').close()}
+$('#item').onsubmit=e=>{e.preventDefault();let a=fields.map(f=>$(f).value.trim());if(!a[0]||!a[1]||!valid(a[2])||a[3]&&!valid(a[3]))return alert('请填写名称、分组和有效的 HTTP 或 HTTPS 地址');state.items[index<0?state.items.length:index]=a;personal=true;folded.clear();$('#q').value='';save();$('#editor').close()}
 $('#remove').onclick=()=>{if(confirm('删除这条收藏？')){state.items.splice(index,1);save();$('#editor').close()}}
 let opts=['name','bar','theme'];$('#settings').onclick=()=>{opts.forEach(k=>$('#'+k).value=state[k]);$('#prefs').showModal()}
 $('#custom').onsubmit=e=>{e.preventDefault();opts.forEach(k=>state[k]=$('#'+k).value.trim());state.name||='MUSE 导航';save();$('#prefs').close()}
 $('#backup').onclick=()=>{let a=el('a');a.download='MUSE.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('#restore').onclick=()=>$('#file').click()
-$('#file').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(typeof s.name!=='string'||!s.name.trim()||!['','float','slim'].includes(s.bar)||!['','dark'].includes(s.theme)||!['内网','外网'].includes(s.net)||!['Bing','百度','Google'].includes(s.engine)||!Array.isArray(s.items)||!s.items.every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==='string')&&a[0]&&a[1]&&valid(a[2])&&(!a[3]||valid(a[3]))))throw Error();if(confirm('用导入文件替换当前配置？')){state=s;tab='';$('#q').value='';save();$('#prefs').close()}}catch{alert('无法读取，请选择有效的导航配置')}e.target.value=''}
+$('#file').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(typeof s.name!=='string'||!s.name.trim()||!['','float','slim'].includes(s.bar)||!['','dark'].includes(s.theme)||!['内网','外网'].includes(s.net)||!['Bing','百度','Google'].includes(s.engine)||!Array.isArray(s.items)||!s.items.every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==='string')&&a[0]&&a[1]&&valid(a[2])&&(!a[3]||valid(a[3]))))throw Error();if(confirm('用导入文件替换当前配置？')){state=s;personal=true;folded.clear();$('#q').value='';save();$('#prefs').close()}}catch{alert('无法读取，请选择有效的导航配置')}e.target.value=''}
 render()
 </script></html>
